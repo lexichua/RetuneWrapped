@@ -1,0 +1,458 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #090714;
+  --bg-phone: #120f26;
+  --lime: #b2d214;
+  --royal-blue: #130ece;
+  --stamp-blue: #3e2bc2;
+  --stamp-pink: #ed1e99;
+  --text-primary: #e7e7e8;
+  --text-secondary: #cdcdd4;
+  --font-main: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #1c173d 0%, #090714 72%);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+}
+
+.stage {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.device-scaler {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Exact iPhone 17 Figma canvas: 402 x 874 */
+.phone-frame {
+  position: relative;
+  width: 402px;
+  height: 874px;
+  background-color: var(--bg-phone);
+  overflow: hidden;
+  border-radius: 36px;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform-origin: center center;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   LAYER 1: Dashed Purple Path (Vector 2)
+   ========================================================= */
+.path-layer {
+  position: absolute;
+  left: 32px;
+  top: -11px;
+  width: 344.217px;
+  height: 920.779px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.path-inset {
+  position: absolute;
+  inset: -0.21% -0.58% -0.1% -0.58%;
+}
+
+#route-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   LAYER 2: Stamps (1, 2, 3, 4)
+   ========================================================= */
+.stamp {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.stamp-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stamp-num {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 95px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Stamp 1: center (370.65, 213.06), size 91.385 x 120.531, rot 11.33deg */
+.stamp-1 {
+  width: 91.385px;
+  height: 120.531px;
+  left: 324.95px;
+  top: 152.8px;
+}
+.stamp-1 .stamp-num {
+  color: var(--stamp-blue);
+  transform: translate(-1px, -2px);
+}
+
+/* Stamp 2 (uses stamp3.svg): center (37.11, 353.13), size 93.155 x 122.866, rot -16.5deg */
+.stamp-2 {
+  width: 93.155px;
+  height: 122.866px;
+  left: -9.47px;
+  top: 291.7px;
+}
+.stamp-2 .stamp-num {
+  color: var(--stamp-pink);
+  transform: translate(1px, -1px);
+}
+
+/* Stamp 3 (uses stamp2.svg): center (371.38, 488.04), size 91.421 x 120.578, rot 17.05deg */
+.stamp-3 {
+  width: 91.421px;
+  height: 120.578px;
+  left: 325.67px;
+  top: 427.75px;
+}
+.stamp-3 .stamp-num {
+  color: var(--stamp-blue);
+  transform: translate(-1px, 1px);
+}
+
+/* Stamp 4: center (42.11, 652.54), size 90.969 x 119.982, rot 7.69deg */
+.stamp-4 {
+  width: 90.969px;
+  height: 119.982px;
+  left: -3.38px;
+  top: 592.55px;
+}
+.stamp-4 .stamp-num {
+  color: var(--lime);
+  transform: translate(1px, 0px);
+}
+
+/* =========================================================
+   LAYER 3: Artist Photos & Text Labels
+   ========================================================= */
+.artist-photo {
+  position: absolute;
+  z-index: 20;
+  overflow: hidden;
+  will-change: transform, opacity;
+  opacity: 0;
+  box-shadow: 0 10px 26px rgba(8, 6, 20, 0.45);
+}
+
+.artist-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-1 {
+  left: 214px;
+  top: 192.5px;
+  width: 130.5px;
+  height: 130.5px;
+  border-radius: 13.5px;
+}
+
+.photo-2 {
+  left: 72.525px;
+  top: 331.525px;
+  width: 117.45px;
+  height: 117.45px;
+  border-radius: 12.15px;
+}
+
+.photo-3 {
+  left: 228px;
+  top: 470px;
+  width: 117.45px;
+  height: 117.45px;
+  border-radius: 12.15px;
+}
+
+.photo-4 {
+  left: 74.212px;
+  top: 661px;
+  width: 117.45px;
+  height: 117.45px;
+  border-radius: 12.15px;
+}
+
+.artist-info {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.artist-name {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.artist-place {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.15;
+  letter-spacing: 1.2px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.info-1 {
+  left: 49.42px;
+  top: 178.5px;
+  width: 153px;
+  padding: 10px;
+  background-color: var(--bg-phone);
+}
+
+.info-2 {
+  left: 244px;
+  top: 369.5px;
+  width: 144px;
+}
+
+.info-3 {
+  left: 61px;
+  top: 508px;
+  width: 145px;
+}
+
+.info-4 {
+  left: 244.42px;
+  top: 699.5px;
+  width: 140px;
+}
+
+/* =========================================================
+   LAYER 4: Green Title Banners (TOP ARTISTS / BY PLACE)
+   ========================================================= */
+.banner-wrap {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.banner-strip {
+  width: 472px;
+  height: 54.5px;
+  background-color: var(--lime);
+  display: flex;
+  align-items: center;
+}
+
+.banner-text {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 52.26px;
+  line-height: 1;
+  letter-spacing: 1.0452px;
+  color: var(--royal-blue);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Top Banner: center (200.63, 81.65), tilt -5.85deg */
+.banner-top-wrap {
+  left: -35.4px;
+  top: 54.4px;
+  width: 472px;
+  height: 54.5px;
+}
+
+.banner-top-strip {
+  justify-content: center;
+  padding-right: 12px;
+  transform: rotate(-5.85deg);
+}
+
+.banner-top-strip .banner-text {
+  transform: translateY(1px);
+}
+
+/* Bottom Banner: center (204.2, 837.25), tilt -8.2deg — tuned so "BY PLACE" never clips at bottom */
+.banner-bottom-wrap {
+  left: -31.8px;
+  top: 810px;
+  width: 472px;
+  height: 54.5px;
+}
+
+.banner-bottom-strip {
+  justify-content: flex-end;
+  padding-right: 50px;
+  transform: rotate(-8.2deg);
+}
+
+.banner-bottom-strip .banner-text {
+  font-size: 50px;
+  transform: translateY(1px);
+}
+
+/* =========================================================
+   Minimal Prototype Control Dock
+   ========================================================= */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(24, 20, 48, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.96);
+}
+
+.ctrl-btn.primary {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--royal-blue);
+  font-weight: 700;
+}
+
+.ctrl-btn.primary:hover {
+  background: #c2e31c;
+}
+
+.speed-btn {
+  min-width: 48px;
+  justify-content: center;
+}
+
+.scrubber-wrap {
+  display: flex;
+  align-items: center;
+  width: 140px;
+}
+
+#scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+  cursor: pointer;
+}
+
+#scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 2px solid var(--bg-phone);
+  cursor: pointer;
+}
+
+#scrubber::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 2px solid var(--bg-phone);
+  cursor: pointer;
+}
+
+@media (max-width: 460px) {
+  .stage {
+    padding: 8px;
+    gap: 10px;
+  }
+  .phone-frame {
+    border-radius: 24px;
+  }
+  .scrubber-wrap {
+    width: 96px;
+  }
+}
